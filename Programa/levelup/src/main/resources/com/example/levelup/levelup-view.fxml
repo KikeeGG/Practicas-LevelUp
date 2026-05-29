@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.levelup.LevelUpController">
+
+    <MenuBar>
+        <Menu text="Inventario">
+            <MenuItem text="Catálogo" onAction="#mostrarCatalogo"/>
+            <MenuItem text="Edición" onAction="#mostrarEdicion"/>
+            <MenuItem text="Resumen por categoría" onAction="#mostrarResumenCategoria"/>
+        </Menu>
+
+        <Menu text="Clientes">
+            <MenuItem text="Listado clientes" onAction="#mostrarListadoClientes"/>
+        </Menu>
+
+        <Menu text="Consultas">
+            <MenuItem text="Facturación por cliente" onAction="#mostrarResumenFacturacion"/>
+            <MenuItem text="Facturación por categoría" onAction="#mostrarFacturacionCategoria"/>
+            <MenuItem text="Productos más vendidos" onAction="#mostrarProductosMasVendidos"/>
+            <MenuItem text="Productos con bajo stock" onAction="#mostrarProductosBajoStock"/>
+        </Menu>
+    </MenuBar>
+
+    <StackPane prefHeight="400" prefWidth="700" alignment="TOP_CENTER" style="-fx-padding: 15 0 0 0;">
+
+        <VBox fx:id="panelCatalogo" alignment="TOP_CENTER" spacing="10">
+            <Label text="Catálogo de productos"/>
+            <TableView fx:id="tablaCatalogo" prefWidth="700" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colIdProductoCatalogo" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colNombreProductoCatalogo" text="Nombre" prefWidth="180"/>
+                    <TableColumn fx:id="colTipoProductoCatalogo" text="Tipo" prefWidth="120"/>
+                    <TableColumn fx:id="colPrecioProductoCatalogo" text="Precio" prefWidth="100"/>
+                    <TableColumn fx:id="colStockProductoCatalogo" text="Stock" prefWidth="80"/>
+                    <TableColumn fx:id="colCompaniaProductoCatalogo" text="Compañía" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox fx:id="panelEdicion" alignment="TOP_CENTER" visible="false" spacing="10">
+            <Label text="Edición de productos"/>
+
+            <TextField fx:id="txtIdProducto" promptText="ID" editable="false" maxWidth="250"/>
+            <TextField fx:id="txtNombreProducto" promptText="Nombre" maxWidth="250"/>
+            <TextField fx:id="txtDescripcionProducto" promptText="Descripción" maxWidth="250"/>
+            <TextField fx:id="txtPrecioProducto" promptText="Precio" maxWidth="250"/>
+            <TextField fx:id="txtStockProducto" promptText="Stock" maxWidth="250"/>
+            <TextField fx:id="txtTipoProducto" promptText="Tipo producto" maxWidth="250"/>
+            <TextField fx:id="txtTallaProducto" promptText="Talla" maxWidth="250"/>
+            <TextField fx:id="txtCompaniaProducto" promptText="Compañía" maxWidth="250"/>
+            <TextField fx:id="txtIdProveedorProducto" promptText="ID proveedor" maxWidth="250"/>
+            <ComboBox fx:id="comboCategoriaProducto" promptText="Categoría" maxWidth="250"/>
+
+            <HBox spacing="10" alignment="TOP_CENTER">
+                <Button text="Primero" onAction="#primeroProducto"/>
+                <Button text="Anterior" onAction="#anteriorProducto"/>
+                <Button text="Siguiente" onAction="#siguienteProducto"/>
+                <Button text="Último" onAction="#ultimoProducto"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="TOP_CENTER">
+                <Button text="Nuevo" onAction="#nuevoProducto"/>
+                <Button text="Guardar" onAction="#guardarProducto"/>
+                <Button text="Borrar" onAction="#borrarProducto"/>
+                <Button text="🔄" onAction="#actualizarProductos"/>
+            </HBox>
+            <HBox spacing="10" alignment="TOP_CENTER">
+                <Button text="Generar por IA" onAction="#abrirPanelIA"/>
+            </HBox>
+
+            <Label fx:id="lblMensajeProducto"/>
+        </VBox>
+
+        <VBox fx:id="panelIA" alignment="TOP_CENTER" visible="false" spacing="10"
+              style="-fx-background-color: #f4f1ff; -fx-padding: 20;">
+            <Label text="Generador IA de nombres otaku"/>
+
+            <TextField fx:id="txtTipoIA" promptText="Tipo de producto" maxWidth="250"/>
+            <TextField fx:id="txtFranquiciaProducto" promptText="Franquicia" maxWidth="250"/>
+
+            <HBox spacing="10" alignment="TOP_CENTER">
+                <Button text="Generar nombre" onAction="#sugerirNombreIA"/>
+                <Button text="Cerrar" onAction="#cerrarPanelIA"/>
+            </HBox>
+
+            <Label text="El nombre generado se añadirá automáticamente al producto."/>
+        </VBox>
+
+        <VBox fx:id="panelResumenCategoria" alignment="TOP_CENTER" visible="false" spacing="10">
+            <Label text="Resumen por categoría"/>
+            <TableView fx:id="tablaResumenProductoCategoria" prefWidth="700" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colNombreResumenCategoria" text="Nombre" prefWidth="160"/>
+                    <TableColumn fx:id="colTipoResumenCategoria" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colPrecioResumenCategoria" text="Precio" prefWidth="80"/>
+                    <TableColumn fx:id="colStockResumenCategoria" text="Stock" prefWidth="70"/>
+                    <TableColumn fx:id="colCompaniaResumenCategoria" text="Compañía" prefWidth="130"/>
+                    <TableColumn fx:id="colCategoriaResumenCategoria" text="Categoría" prefWidth="120"/>
+                    <TableColumn fx:id="colTotalResumenCategoria" text="Total categoría" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox fx:id="panelListadoClientes" alignment="TOP_CENTER" visible="false" spacing="10">
+            <Label text="Listado de clientes"/>
+            <TableView fx:id="tablaClientes" prefWidth="650" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colIdCliente" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colNombreCliente" text="Nombre" prefWidth="120"/>
+                    <TableColumn fx:id="colApellidosCliente" text="Apellidos" prefWidth="150"/>
+                    <TableColumn fx:id="colEmailCliente" text="Email" prefWidth="180"/>
+                    <TableColumn fx:id="colTelefonoCliente" text="Teléfono" prefWidth="100"/>
+                    <TableColumn fx:id="colFechaRegistroCliente" text="Fecha registro" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox fx:id="panelResumenFacturacion" alignment="TOP_CENTER" visible="false" spacing="10">
+            <Label text="Resumen de facturación por cliente"/>
+            <TableView fx:id="tablaFacturacionCliente" prefWidth="650" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colNombreClienteFacturacion" text="Cliente" prefWidth="350"/>
+                    <TableColumn fx:id="colTotalClienteFacturacion" text="Total facturado" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox fx:id="panelFacturacionCategoria" alignment="TOP_CENTER" visible="false" spacing="10">
+            <Label text="Facturación por categoría"/>
+            <TableView fx:id="tablaFacturacionCategoria" prefWidth="650" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colNombreCategoriaFacturacion" text="Categoría" prefWidth="350"/>
+                    <TableColumn fx:id="colTotalCategoriaFacturacion" text="Total facturado" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox fx:id="panelProductosMasVendidos" alignment="TOP_CENTER" visible="false" spacing="10">
+            <Label text="Productos más vendidos"/>
+            <TableView fx:id="tablaProductosMasVendidos" prefWidth="650" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colNombreProductoVendido" text="Producto" prefWidth="300"/>
+                    <TableColumn fx:id="colCantidadVendida" text="Cantidad vendida" prefWidth="150"/>
+                    <TableColumn fx:id="colTotalProductoVendido" text="Total facturado" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox fx:id="panelProductosBajoStock" alignment="TOP_CENTER" visible="false" spacing="10">
+            <Label text="Productos con bajo stock"/>
+            <TableView fx:id="tablaProductosBajoStock" prefWidth="650" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colNombreProductoStock" text="Producto" prefWidth="300"/>
+                    <TableColumn fx:id="colTipoProductoStock" text="Tipo" prefWidth="150"/>
+                    <TableColumn fx:id="colStockProducto" text="Stock" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </StackPane>
+
+</VBox>

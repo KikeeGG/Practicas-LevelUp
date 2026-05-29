@@ -1,0 +1,85 @@
+.root {
+    -fx-font-family: "Tahoma";
+    -fx-font-size: 12px;
+    -fx-background-color: #ece9f8;
+}
+
+.menu-bar {
+    -fx-background-color: #cdb4db;
+    -fx-padding: 4;
+    -fx-border-color: #9a8c98;
+    -fx-border-width: 0 0 1 0;
+}
+
+.menu .label,
+.menu-item .label {
+    -fx-text-fill: #2b2d42;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+.menu-item:focused {
+    -fx-background-color: #d8e2dc;
+}
+
+.stack-pane {
+    -fx-padding: 6;
+}
+
+.stack-pane {
+    -fx-padding: 15 0 0 0;
+}
+
+.label {
+    -fx-text-fill: #2b2d42;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #a0a0a0;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #d8bfd8;
+}
+
+.table-view .column-header {
+    -fx-border-color: #a0a0a0;
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #2b2d42;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 28px;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #d8e2dc;
+}
+
+.button {
+    -fx-background-color: #bde0fe;
+    -fx-text-fill: #2b2d42;
+    -fx-border-color: #7f9db9;
+    -fx-border-width: 1;
+    -fx-padding: 4 12 4 12;
+}
+
+.button:hover {
+    -fx-background-color: #a2d2ff;
+}
+
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #7f9db9;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+}
