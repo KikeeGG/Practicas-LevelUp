@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoria Técnica - LevelUp de Enrique Gonzalez</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="header" id="inicio">
+        <div class="contenedor header-contenido">
+            <div class="marca">
+                <div class="logo-k">K</div>
+                <div>
+                    <p class="etiqueta">Practicas 1º DAM</p>
+                    <h1>Proyecto LevelUp</h1>
+                    <p class="subtitulo">Aplicación de escritorio en JavaFX con MySQL, patrón DAO e integración con IA mediante OpenRouter.</p>
+                </div>
+            </div>
+
+            <aside class="header-card">
+                <p><strong>Alumno:</strong> Enrique González</p>
+                <p><strong>Curso:</strong> 2025/2026</p>
+                <p><strong>Entrega:</strong> Memoria web técnica</p>
+                <p><strong>Proyecto:</strong> LevelUp</p>
+            </aside>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#diagramas">Diagramas</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#bbdd">Base de datos</a>
+        <a href="#tecnico">Resumen técnico</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#retos">Retos</a>
+        <a href="#conclusiones">Conclusiones</a>
+    </nav>
+
+    <main class="contenedor">
+
+        <section class="seccion hero">
+            <div>
+                <span class="numero">01</span>
+                <h2>Presentación de la aplicación</h2>
+                <p>Hemos enfocado el proyecto LevelUp como una aplicación de escritorio pensada para la administración interna de una tienda de videojuegos y productos de merchandising. La idea principal ha sido crear una herramienta sencilla, útil y ordenada para consultar información de clientes, gestionar productos, revisar datos del inventario y obtener resúmenes de ventas.</p>
+                <p>El proyecto se ha desarrollado utilizando JavaFX para la interfaz gráfica, MySQL para la base de datos y JDBC junto con el patrón DAO para separar correctamente la lógica de acceso a datos. Además, se ha añadido una integración con OpenRouter para usar inteligencia artificial en la generación de nombres creativos para nuevos productos otaku.</p>
+                <p>Esta web sustituye a la memoria tradicional en PDF y recoge el proceso de desarrollo, las decisiones técnicas tomadas, las funcionalidades implementadas y las evidencias del funcionamiento final.</p>
+            </div>
+            <div class="placeholder grande">
+                <img src="img/gif.gif" alt="Captura del catálogo" class="imagen-contain" onclick="abrirImagen(this.src)">
+            </div>
+        </section>
+
+        <section id="diagramas" class="seccion">
+            <span class="numero">02</span>
+            <h2>Diagramas y bocetos iniciales</h2>
+            <p>Antes de comenzar a programar, se prepararon varios esquemas para entender mejor el alcance del proyecto. Estos diagramas han servido como guía durante el desarrollo, especialmente para organizar la base de datos y decidir qué funcionalidades tendría la aplicación. 
+                <br>¡Puedes hacer clic en las imágenes y se amplian!</p>
+
+            <div class="grid-2 margen-superior">
+                <article class="tarjeta evidencia">
+                    <h3>Diagrama conceptual de la base de datos</h3>
+                    <p>En este diagrama se representan las entidades principales del sistema: clientes, productos, categorías, proveedores, pedidos, detalles de pedido y métodos de pago. También se muestran las relaciones entre ellas, como la relación entre cliente y pedido o entre producto y categoría.</p>
+                    <div class="placeholder">
+                        <img src="img/diseñoBD.png" alt="DiseñoBD" class="imagen-seccion" onclick="abrirImagen(this.src)">
+                    </div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>Diagrama de casos de uso</h3>
+                    <p>El diagrama de casos de uso resume las acciones principales que puede realizar el administrador dentro de la aplicación y la interacción con el sistema externo de IA. Sirve para explicar de manera visual qué operaciones permite LevelUp.</p>
+                    <div class="placeholder">
+                        <img src="img/casosdeuso.png" alt="Casos de uso" class="imagen-seccion" onclick="abrirImagen(this.src)">
+                    </div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>Planificación en Jira</h3>
+                    <p>Para organizar el trabajo se ha usado un tablero de tareas. Esto permitió dividir el desarrollo en fases: base de datos, interfaz JavaFX, patrón DAO, consultas, CRUD de productos e integración con IA.</p>
+                    <div class="placeholder">
+                        <img src="img/Jira.png" alt="JiraKanban" class="imagen-seccion" onclick="abrirImagen(this.src)">
+                    </div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>Preparación del entorno Ubuntu Server</h3>
+                    <p>También se trabajó con Ubuntu Server como parte de la infraestructura del proyecto, preparando el entorno necesario para la base de datos y el despliegue o pruebas del sistema.</p>
+                    <div class="placeholder">
+                        <img src="img/ubuntuserver.png" alt="Ubuntu" class="imagen-seccion" onclick="abrirImagen(this.src)">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="objetivos" class="seccion">
+            <span class="numero">03</span>
+            <h2>Objetivos del proyecto</h2>
+            <p>El objetivo general del proyecto ha sido desarrollar una aplicación funcional que permita administrar una tienda relacionada con videojuegos y merchandising. No se ha buscado crear una aplicación enorme, sino una herramienta bien estructurada, conectada a base de datos y con funcionalidades reales.</p>
+
+            <div class="grid-3 margen-superior">
+                <article class="tarjeta">
+                    <h3>Gestión de datos</h3>
+                    <p>Permitir la consulta y gestión de información importante para la empresa, como productos del inventario, clientes registrados y pedidos realizados.</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Aplicación por capas</h3>
+                    <p>Separar la interfaz, el modelo de datos, la conexión con MySQL y los repositorios DAO para evitar mezclar responsabilidades dentro del código.</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Integración con IA</h3>
+                    <p>Incorporar OpenRouter para generar nombres de productos otaku de forma automática, protegiendo la API Key mediante un archivo de configuración.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="tecnologias" class="seccion">
+            <span class="numero">04</span>
+            <h2>Tecnologías utilizadas</h2>
+            <p>Durante el desarrollo se han utilizado varias tecnologías vistas a lo largo del curso. Cada una ha tenido una función concreta dentro del proyecto y ha ayudado a construir una aplicación más completa.</p>
+
+            <div class="chips margen-superior">
+                <span>Java</span>
+                <span>JavaFX</span>
+                <span>FXML</span>
+                <span>CSS</span>
+                <span>MySQL</span>
+                <span>JDBC</span>
+                <span>DAO</span>
+                <span>Maven</span>
+                <span>Gson</span>
+                <span>OpenRouter</span>
+                <span>HTML</span>
+                <span>Git</span>
+                <span>Jira</span>
+                <span>Ubuntu Server</span>
+            </div>
+
+            <div class="grid-2 margen-superior">
+                <article class="tarjeta">
+                    <h3>JavaFX y FXML</h3>
+                    <p>JavaFX se ha usado para construir la interfaz de escritorio. La estructura visual se ha definido mediante FXML, lo que facilita separar el diseño de la lógica programada en el controlador.</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>MySQL y JDBC</h3>
+                    <p>MySQL almacena la información del sistema y JDBC permite que Java se conecte a la base de datos para ejecutar consultas, insertar productos, actualizar registros y eliminar datos.</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Maven y Gson</h3>
+                    <p>Maven ha servido para gestionar dependencias externas como el conector de MySQL y Gson. Gson se ha utilizado para crear y leer los mensajes JSON enviados a OpenRouter.</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>OpenRouter</h3>
+                    <p>OpenRouter actúa como intermediario para acceder a modelos LLM. En LevelUp se utiliza para sugerir nombres llamativos de productos a partir del tipo y la franquicia indicada.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="arquitectura" class="seccion doble">
+            <div>
+                <span class="numero">05</span>
+                <h2>Arquitectura del proyecto</h2>
+                <p>La aplicación está organizada por paquetes para que el código sea más fácil de entender y mantener. Esta división evita que toda la lógica esté mezclada en una sola clase y permite localizar rápidamente cada parte del sistema.</p>
+                <p>La capa visual está formada por los archivos FXML y el controlador JavaFX. La capa de modelo contiene las clases que representan las tablas de la base de datos. La capa repository contiene los DAO, encargados de ejecutar las operaciones SQL. Por último, la capa service incluye la integración con OpenRouter.</p>
+            </div>
+            <div class="bloque-codigo">
+com.example.levelup<br>
+├── database<br>
+│   └── ConexionDB.java<br>
+├── model<br>
+│   ├── Producto.java<br>
+│   ├── Cliente.java<br>
+│   └── Categoria.java<br>
+├── repository<br>
+│   ├── RepositorioDAO.java<br>
+│   ├── RepositorioProductoDAO.java<br>
+│   └── RepositorioConsultasDAO.java<br>
+├── service<br>
+│   └── LlmService.java<br>
+└── LevelUpController.java
+            </div>
+        </section>
+
+        <section id="bbdd" class="seccion doble invertida">
+            <div class="placeholder grande">
+                <img src="img/basededatos.png" alt="Tablas" class="imagen-seccion" onclick="abrirImagen(this.src)">
+            </div>
+            <div>
+                <span class="numero">06</span>
+                <h2>Base de datos</h2>
+                <p>La base de datos de LevelUp la he diseñado pensando en una tienda de comercio electrónico. Incluye información sobre productos, categorías, proveedores, clientes, pedidos, detalles de pedido y métodos de pago.</p>
+                <p>La tabla producto es una de las más importantes porque almacena los artículos vendidos por la tienda. Además de los campos básicos como nombre, descripción, precio y stock, se añadieron campos como talla y compañía para adaptarse mejor a productos de ropa, videojuegos y merchandising.</p>
+                <p>La relación entre pedido y producto se resuelve mediante la tabla detalle_pedido, ya que un pedido puede contener varios productos y un producto puede aparecer en muchos pedidos distintos.</p>
+                <div class="descargas">
+                    <a class="boton-descarga"
+                    href="docs/levelup.txt"
+                    target="_blank">
+
+                    Ver script SQL
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="tecnico" class="seccion">
+            <span class="numero">07</span>
+            <h2>Resumen técnico de funcionamiento</h2>
+            <p>El funcionamiento interno de LevelUp sigue un flujo bastante claro. El usuario interactúa con la interfaz JavaFX mediante menús, botones y formularios. El controlador recibe esos eventos y llama a los repositorios DAO cuando necesita consultar o modificar información de la base de datos.</p>
+
+            <div class="grid-2 margen-superior">
+                <article class="tarjeta">
+                    <h3>Flujo de datos con MySQL</h3>
+                    <p>Cuando se muestra el catálogo, el controlador llama a RepositorioProductoDAO. Este repositorio ejecuta una consulta SELECT mediante JDBC, transforma cada fila de la base de datos en un objeto Producto y devuelve una lista que se carga en un TableView.</p>
+                    <div class="flujo">JavaFX → Controller → DAO → MySQL → DAO → TableView</div>
+                </article>
+                <article class="tarjeta">
+                    <h3>Flujo de datos con IA</h3>
+                    <p>Para generar un nombre mediante IA, el usuario introduce el tipo de producto y la franquicia. Después, LlmService construye un prompt, lee la API Key desde config.properties, envía la petición a OpenRouter y devuelve el nombre generado.</p>
+                    <div class="flujo">JavaFX → LlmService → OpenRouter → Respuesta IA</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="funcionalidades" class="seccion">
+            <span class="numero">08</span>
+            <h2>Funcionalidades implementadas</h2>
+            <p>La aplicación final permite realizar varias operaciones de gestión y consulta. Cada apartado está accesible desde el menú superior de la aplicación JavaFX.</p>
+
+            <div class="grid-2 margen-superior">
+                <article class="tarjeta evidencia">
+                    <h3>Catálogo de productos</h3>
+                    <p>Muestra los productos almacenados en la base de datos dentro de un TableView. Permite comprobar rápidamente el nombre, tipo, precio, stock y compañía de cada artículo.</p>
+                    <div class="placeholder"><img src="img/presentacion.png" alt="Invcatalogo" class="imagen-seccion" onclick="abrirImagen(this.src)"></div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>Listado de clientes</h3>
+                    <p>Permite consultar los clientes registrados, mostrando datos como nombre, apellidos, email, teléfono y fecha de registro.</p>
+                    <div class="placeholder"><img src="img/clientes.png" alt="ListaClientes" class="imagen-seccion" onclick="abrirImagen(this.src)"></div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>Consultas SQL de análisis</h3>
+                    <p>Incluye consultas útiles para la empresa, como facturación por cliente, facturación por categoría, productos más vendidos y productos con bajo stock.</p>
+                    <div class="placeholder"><img src="img/consulta.png" alt="Consultas" class="imagen-seccion" onclick="abrirImagen(this.src)"></div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>CRUD de productos</h3>
+                    <p>Permite navegar entre productos, crear uno nuevo, editar los datos actuales, guardar cambios y eliminar registros. Esta parte representa una de las funcionalidades principales de administración.</p>
+                    <div class="placeholder"><img src="img/Edicion.png" alt="Edicion" class="imagen-seccion" onclick="abrirImagen(this.src)"></div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>Generación de nombres con IA</h3>
+                    <p>Desde el CRUD de productos se puede abrir un pequeño panel para generar un nombre con IA. El administrador introduce el tipo de producto y la franquicia, y el sistema propone un nombre automáticamente.</p>
+                    <div class="placeholder"><img src="img/generarIA.png" alt="GeneracionporIA" class="imagen-seccion" onclick="abrirImagen(this.src)"></div>
+                </article>
+
+                <article class="tarjeta evidencia">
+                    <h3>Configuración externa</h3>
+                    <p>La API Key de OpenRouter se lee desde un archivo config.properties. La clave no se escribe directamente en el código, lo que mejora la seguridad y evita exponerla accidentalmente.</p>
+                    <div class="placeholder"><img src="img/apikey.png" alt="apikeyoculta" class="imagen-seccion" onclick="abrirImagen(this.src)"></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="resultados" class="seccion">
+            <span class="numero">09</span>
+            <h2>Resultados y análisis</h2>
+            <p>El resultado final, en pocas palabras, es una aplicación funcional que conecta correctamente con una base de datos MySQL, muestra información real en tablas JavaFX y permite realizar operaciones de administración sobre productos. Además, la integración con OpenRouter demuestra cómo se puede añadir IA a una aplicación tradicional.</p>
+            <br>
+            <article class="tarjeta evidencia">
+                <div class="galeria margen-superior">
+                    <div class="tarjeta-video"><h4>Catálogo de productos</h4><div class="placeholder"><video class="video-seccion" controls><source src="img/catalogo.mp4" type="video/mp4"></video></div></div>
+                    <div class="tarjeta-video"><h4>CRUD - Guardar producto</h4><div class="placeholder"><video class="video-seccion" controls><source src="img/guardarCRUD.mp4" type="video/mp4"></video></div></div>
+                    <div class="tarjeta-video"><h4>Generación de nombres con IA</h4><div class="placeholder"><video class="video-seccion" controls><source src="img/generarNaruto.mp4" type="video/mp4"></video></div></div>
+                    <div class="tarjeta-video"><h4>Consulta productos más vendidos</h4><div class="placeholder"><video class="video-seccion" controls><source src="img/productoVendido.mp4" type="video/mp4"></video></div></div>
+                    <div class="tarjeta-video"><h4>Estructura de la base de datos</h4><div class="placeholder"><video class="video-seccion" controls><source src="img/tablasSQL.mp4" type="video/mp4"></video></div></div>
+                    <div class="tarjeta-video"><h4>Funcionamiento general de LevelUp</h4><div class="placeholder"><video class="video-seccion" controls><source src="img/funcionamiento.mp4" type="video/mp4"></video></div></div>
+                </div>
+            </article>
+        </section>
+
+        <section id="retos" class="seccion">
+            <span class="numero">10</span>
+            <h2>Retos encontrados y soluciones aplicadas</h2>
+            <div class="timeline">
+                <div>
+                    <strong>Conexión con MySQL</strong>
+                    <p>Uno de los primeros retos fue conseguir que Java se conectara correctamente a la base de datos. La solución fue centralizar la conexión en ConexionDB y usar el conector MySQL añadido mediante Maven.</p>
+                </div>
+                <div>
+                    <strong>TableView y clases modelo</strong>
+                    <p>Al mostrar objetos en TableView aparecieron errores relacionados con los getters y el module-info.java. Se solucionó abriendo el paquete model a javafx.base y revisando que los nombres de las columnas coincidieran con los atributos.</p>
+                </div>
+                <div>
+                    <strong>Organización del CRUD</strong>
+                    <p>El CRUD de productos requería controlar la posición actual, limpiar formularios, guardar registros nuevos y actualizar existentes. Se resolvió usando una lista de productos y métodos separados para navegación, carga y guardado.</p>
+                </div>
+                <div>
+                    <strong>Integración con OpenRouter</strong>
+                    <p>La integración con IA necesitó construir peticiones HTTP, trabajar con JSON y proteger la API Key. La solución fue crear LlmService y leer la clave desde config.properties.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusiones" class="seccion cierre">
+            <span class="numero">11</span>
+            <h2>Conclusiones</h2>
+            <p>Este proyecto ha servido para unir practicamente todos los contenidos que he trabajado durante el curso en una sola aplicación. Se ha usado Java para la lógica, JavaFX para la interfaz, MySQL para la persistencia de datos, DAO para organizar el acceso a la base de datos y OpenRouter para añadir una función de inteligencia artificial.</p>
+            <p>Una de las partes más importantes ha sido aprender como estructurar el proyecto de forma ordenada. Separar modelos, repositorios, servicios y controlador hace que el código sea más fácil de mantener y ampliar. También ha sido útil trabajar con una memoria web, porque permite explicar el proyecto de una forma más visual que un documento tradicional.</p>
+            <p>Pensando a futur, se podrían añadir más validaciones en los formularios, mejorar la gestión de proveedores mediante ComboBox, ampliar los informes y preparar una versión más completa con control de usuarios y roles. En general un proyecto útil para asentar todo lo de primero.</p>
+        </section>
+
+        <section class="tarjeta">
+
+            <span class="numero-seccion">12</span>
+
+            <h2>Archivos del proyecto</h2>
+
+            <p>
+                Descargas directas a mis archivos. No hagas clic si no quieres que se descarguen.
+            </p>
+
+            <div class="descargas">
+
+                <a class="boton-descarga"
+                href="docs/levelup.zip">
+
+                Descargar proyecto JavaFX
+                </a>
+
+                <a class="boton-descarga"
+                href="docs/levelup.sql">
+
+                Descargar script SQL
+                </a>
+                <a class="boton-descarga"
+                    href="https://github.com/KikeeGG/Practicas-LevelUp"
+                    target="_blank">
+
+                    GitHub del proyecto
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!--Pequeño Javascript para cuando alguien clique en una foto esta se amplie-->
+    <footer class="footer">
+        <p>Memoria técnica del proyecto LevelUp de Enrique González · 1ºDAM Curso 2025/2026</p>
+    </footer>
+
+    <div id="modalImagen" class="modal">
+
+        <span class="cerrar" onclick="cerrarImagen()">&times;</span>
+
+        <img id="imagenAmpliada" class="modal-contenido">
+
+    </div>
+
+    <script>
+        function abrirImagen(src) {
+            document.getElementById("modalImagen").style.display = "flex";
+            document.getElementById("imagenAmpliada").src = src;
+        }
+
+        function cerrarImagen() {
+            document.getElementById("modalImagen").style.display = "none";
+        }
+    </script>
+</body>
+</html>
